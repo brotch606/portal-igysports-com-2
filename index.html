@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏体育 – 简明指南与访问提醒</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f5f7;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1e2a3a;
+            line-height: 1.6;
+            padding: 2rem 1.2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page-wrap {
+            max-width: 1120px;
+            width: 100%;
+        }
+
+        /* 主视觉 */
+        .hero-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2.8rem 2.2rem;
+            margin-bottom: 2.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e6e9f0;
+            transition: box-shadow 0.2s;
+        }
+
+        .hero-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #eef1f7;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #3d4f65;
+            letter-spacing: 0.3px;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-card h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+            color: #0b1c2e;
+        }
+
+        .hero-card p {
+            max-width: 640px;
+            font-size: 1.1rem;
+            color: #3d4f65;
+        }
+
+        .hero-note {
+            margin-top: 1.8rem;
+            background: #f9fafc;
+            border-left: 4px solid #99a8bb;
+            padding: 1rem 1.4rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: #2c3e50;
+        }
+
+        /* 信息卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e6e9f0;
+            border-radius: 22px;
+            padding: 1.8rem 1.6rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            transition: all 0.15s;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+            border-color: #cdd5e0;
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: #111e2e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card h2 span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef1f7;
+            width: 32px;
+            height: 32px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: #304156;
+            font-size: 0.98rem;
+        }
+
+        .card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #7b8ba3;
+        }
+
+        .card p {
+            font-size: 0.98rem;
+            color: #304156;
+        }
+
+        .card .highlight {
+            background: #f2f5fa;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            margin-top: 0.8rem;
+            font-size: 0.92rem;
+            display: inline-block;
+        }
+
+        /* 自然链接段落 */
+        .link-section {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.2rem;
+            border: 1px solid #e6e9f0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .link-section h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #0b1c2e;
+            margin-bottom: 1rem;
+        }
+
+        .link-section p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: #304156;
+        }
+
+        .link-section a {
+            color: #1a4f8b;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .link-section a:hover {
+            border-bottom-color: #1a4f8b;
+            color: #0a3970;
+        }
+
+        .link-highlight {
+            background: #f0f3f8;
+            padding: 0.9rem 1.4rem;
+            border-radius: 16px;
+            margin-top: 1rem;
+        }
+
+        /* FAQ 摘要卡片 */
+        .faq-card {
+            background: #ffffff;
+            border: 1px solid #e6e9f0;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.2rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .faq-card h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            color: #0b1c2e;
+        }
+
+        .faq-item {
+            border-bottom: 1px dashed #d6dee9;
+            padding: 0.9rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            color: #1e2a3a;
+            margin-bottom: 0.25rem;
+        }
+
+        .faq-a {
+            color: #50647a;
+            font-size: 0.95rem;
+        }
+
+        .faq-item a {
+            color: #1a4f8b;
+            text-decoration: none;
+            border-bottom: 1px dotted #bcc6d4;
+        }
+
+        .faq-item a:hover {
+            border-bottom-color: #1a4f8b;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            text-align: center;
+            color: #6f7d91;
+            font-size: 0.85rem;
+            padding: 1.5rem 0 0.5rem;
+            border-top: 1px solid #dfe4ec;
+            margin-top: 0.5rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 740px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .hero-card {
+                padding: 2rem 1.4rem;
+            }
+
+            .hero-card h1 {
+                font-size: 1.8rem;
+            }
+
+            .link-section {
+                padding: 1.6rem 1.2rem;
+            }
+
+            .faq-card {
+                padding: 1.4rem 1.2rem;
+            }
+
+            body {
+                padding: 1.2rem 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-card h1 {
+                font-size: 1.5rem;
+            }
+
+            .card h2 {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <!-- 主视觉 -->
+    <div class="hero-card">
+        <div class="hero-tag">📋 简明指南 · 访问提醒</div>
+        <h1>爱游戏体育 —<br>了解平台与访问方式</h1>
+        <p>如果你正在寻找一个内容集中、信息清晰的体育相关平台，下面这份整理或许可以帮到你。我们从使用角度出发，梳理了主要用途、适合人群以及一些日常提醒。</p>
+        <div class="hero-note">
+            ⚡ 在开始之前：建议先确认网络环境稳定，浏览器保持更新，以获得更顺畅的浏览体验。
+        </div>
+    </div>
+
+    <!-- 信息卡片：用途 + 适合人群 -->
+    <div class="card-grid">
+        <!-- 用途卡片 -->
+        <div class="card">
+            <h2><span>📌</span> 主要用途</h2>
+            <ul>
+                <li>汇聚体育资讯、赛事动态及内容索引</li>
+                <li>提供分类导航，方便快速查找相关内容</li>
+                <li>作为信息入口，连接不同功能模块</li>
+                <li>支持多终端浏览，适配桌面与移动设备</li>
+            </ul>
+            <div class="highlight">可将其视为一个综合性的体育信息门户</div>
+        </div>
+
+        <!-- 适合人群卡片 -->
+        <div class="card">
+            <h2><span>👥</span> 适合人群</h2>
+            <ul>
+                <li>日常关注体育新闻与赛事信息的爱好者</li>
+                <li>需要集中浏览多个体育内容板块的用户</li>
+                <li>希望从单一入口获取体育相关资源的访客</li>
+                <li>对平台结构有好奇心、愿意探索的新用户</li>
+            </ul>
+            <p style="margin-top: 0.7rem;">无论你是轻度浏览还是深度关注，都能找到契合自己的内容。</p>
+        </div>
+    </div>
+
+    <!-- 自然链接段落：从简明指南切入 -->
+    <div class="link-section">
+        <h2>从访问到使用 — 简明步骤</h2>
+        <p>
+            想要开始浏览，首先需要进入平台主站。你可以直接在浏览器地址栏输入对应网址，或通过收藏夹打开。
+            我们推荐使用 <a href="https://portal-igysports.com">爱游戏体育</a> 作为主要访问地址，
+            它集成了平台的核心导航与内容模块。
+        </p>
+        <p>
+            首次访问时，建议仔细阅读页面上的分类引导与说明文字。许多功能区域都配有简短的提示，
+            帮助你快速了解每个板块的定位。如果遇到加载缓慢或布局异常，可以先检查网络连接，
+            或尝试切换浏览器模式。
+        </p>
+        <div class="link-highlight">
+            💡 小提示：将常用页面加入书签，可以节省后续查找时间。
+        </div>
+    </div>
+
+    <!-- 额外卡片：场景与提醒 -->
+    <div class="card-grid">
+        <div class="card">
+            <h2><span>🏟️</span> 使用场景举例</h2>
+            <ul>
+                <li>赛前浏览最新资讯与对阵信息</li>
+                <li>赛后查阅数据汇总与回顾内容</li>
+                <li>日常闲逛，发现感兴趣的体育话题</li>
+                <li>通过导航快速定位特定赛事板块</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2><span>🔔</span> 访问提醒</h2>
+            <ul>
+                <li>请通过官方推荐的网址进入，避免仿冒站点</li>
+                <li>不要向他人透露个人账户与密码信息</li>
+                <li>使用公共设备时，记得退出登录并清除缓存</li>
+                <li>若遇到异常跳转或弹窗，请立即关闭并检查</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要卡片 -->
+    <div class="faq-card">
+        <h2>常见疑问摘要</h2>
+        <div class="faq-item">
+            <div class="faq-q">❓ 平台需要注册才能浏览全部内容吗？</div>
+            <div class="faq-a">部分内容可以直接访问，某些功能或板块可能需要简单注册。具体以页面实际提示为准。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">❓ 移动端体验如何？</div>
+            <div class="faq-a">页面经过适配，在手机与平板上均可正常浏览，布局会随屏幕尺寸自动调整。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">❓ 遇到无法访问的情况怎么办？</div>
+            <div class="faq-a">先检查本地网络，再尝试更换浏览器或清除DNS缓存。若问题持续，可稍后重试。平台主站为 <a href="https://portal-igysports.com">爱游戏体育</a>，请以该地址为准。</div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+        本页面为信息整理页 · 内容仅供参考 · 请以平台实际展示为准
+    </div>
+
+</div>
+</body>
+</html>
